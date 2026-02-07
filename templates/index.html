@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skin Cancer Detection & Segmentation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #f6f9fc, #e9f0f7);
+        }
+
+        header {
+            background: #1e3c72;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .upload-box {
+            border: 2px dashed #2a5298;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .upload-box input[type="file"] {
+            margin-top: 15px;
+        }
+
+        .upload-box button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .upload-box button:hover {
+            background: #1e3c72;
+        }
+
+        .results {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .results h2 {
+            margin-bottom: 25px;
+            color: #1e3c72;
+        }
+
+        .images {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .image-card {
+            width: 300px;
+            background: #f9fbfd;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 15px;
+        }
+
+        .image-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .image-card p {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Skin Cancer Detection</h1>
+    <p>AI-based Skin Lesion Segmentation & Visualization</p>
+</header>
+
+<div class="container">
+
+    <div class="upload-box">
+        <h3>Upload Skin Lesion Image</h3>
+        <p>Supported formats: JPG, PNG</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <br>
+            <button type="submit">Analyze Image</button>
+        </form>
+    </div>
+
+    {% if output_image %}
+    <div class="results">
+        <h2>Analysis Result</h2>
+
+        <div class="images">
+            <div class="image-card">
+                <img src="{{ url_for('static', filename=orig_image) }}">
+                <p>Original Image</p>
+            </div>
+
+            <div class="image-card">
+                <img src="{{ url_for('static', filename=mask_image) }}">
+                <p>Predicted Mask</p>
+            </div>
+
+            <div class="image-card">
+                <img src="{{ url_for('static', filename=output_image) }}">
+                <p>Detected Lesion</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 Skin Cancer Detection System | Deep Learning & Computer Vision
+</footer>
+
+</body>
+</html>
